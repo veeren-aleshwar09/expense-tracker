@@ -32,18 +32,24 @@ def register_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="register.html",
+        context={"error": None},
     )
 
 
 @app.post("/register")
-def register(username: str = Form(...), password: str = Form(...)):
+def register(request: Request, username: str = Form(...), password: str = Form(...)):
     db = SessionLocal()
 
     existing_user = db.query(User).filter(User.username == username).first()
 
     if existing_user:
         db.close()
-        return {"message": "Username exists"}
+        return templates.TemplateResponse(
+            request=request,
+            name="register.html",
+            context={"error": "Username already exists."},
+            status_code=400,
+        )
 
     user = User(
         username=username,
@@ -67,11 +73,12 @@ def login_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="login.html",
+        context={"error": None},
     )
 
 
 @app.post("/login")
-def login(username: str = Form(...), password: str = Form(...)):
+def login(request: Request, username: str = Form(...), password: str = Form(...)):
     db = SessionLocal()
 
     user = db.query(User).filter(User.username == username).first()
@@ -92,7 +99,12 @@ def login(username: str = Form(...), password: str = Form(...)):
 
     db.close()
 
-    return {"message": "Invalid login"}
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={"error": "Invalid username or password."},
+        status_code=400,
+    )
 
 
 # DASHBOARD

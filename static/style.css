@@ -30,6 +30,16 @@ a {
     font-weight: 600;
 }
 
+.error-message {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    color: #7a1212;
+    font-weight: 600;
+    background: #ffe8e8;
+    border: 1px solid #e7b4b4;
+    border-radius: 6px;
+}
+
 .card {
     width: min(420px, 90%);
     margin: 100px auto;
