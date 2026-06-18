@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Expense Dashboard</h1>
+            <a class="add-link" href="/add">Add Expense</a>
+        </div>
+
+        <div class="table-panel">
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th></th>
+                </tr>
+
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.title }}</td>
+                    <td>{{ expense.category }}</td>
+                    <td>{{ expense.amount }}</td>
+                    <td>
+                        <a href="/delete/{{ expense.id }}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="total-box">
+            <span>Total Amount Spent</span>
+            <strong>Rs. {{ total }}</strong>
+        </div>
+    </div>
+</body>
+</html>
